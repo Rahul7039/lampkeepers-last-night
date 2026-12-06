@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lampkeeper's Last Night</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd76a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff8dc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720" aria-label="The Lampkeeper's Last Night: a point and click adventure. Click the glowing hotspots, talk to Old Tam, and light the lighthouse lamp before the ship reaches the rocks."></canvas>
+
+  <div id="topbar">
+    <div id="game-title">The Lampkeeper&rsquo;s Last Night</div>
+    <div id="objective">Light the great lamp before the <em>Merriweather</em> reaches the rocks.</div>
+    <button id="sound-toggle" type="button" aria-label="Toggle sound">♪ on</button>
+  </div>
+
+  <div id="ship-meter" aria-label="How close the ship is">
+    <span id="ship-label">Merriweather</span>
+    <div id="ship-track"><div id="ship-dot"></div><div id="ship-rocks">⚠ rocks</div></div>
+  </div>
+
+  <div id="tooltip" hidden></div>
+
+  <div id="dialogue" hidden>
+    <div id="speaker"></div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-hint">click to continue ▸</div>
+  </div>
+
+  <div id="inventory" aria-label="Inventory">
+    <span id="inventory-label">Satchel</span>
+    <div id="slots"></div>
+    <span id="inventory-hint">Tab: hotspots · 1–5: pick item · Esc: close</span>
+  </div>
+
+  <div id="title-screen">
+    <div id="title-card">
+      <h1>The Lampkeeper&rsquo;s<br>Last Night</h1>
+      <p class="tagline">The great lamp is dark. The <em>Merriweather</em> is coming in through the fog, and Old Tam has sprained his ankle. It falls to Wren, the apprentice, to light the lamp — before the ship finds the rocks.</p>
+      <p class="howto">Click a glowing spot to walk there and use it. Talk to people. Pick things up, then click an item in your satchel and click where it belongs. Keyboard: Tab cycles hotspots, Enter uses one, 1–5 picks an item.</p>
+      <button id="begin-button" type="button">Begin the night</button>
+      <p class="credit">An original tale, painted and scored in code. No network, no trackers — just the sea.</p>
+    </div>
+  </div>
+
+  <div id="win-screen" hidden>
+    <div id="win-card">
+      <h1>The lamp is lit.</h1>
+      <p id="win-text">The beam swings out over the black water — and the <em>Merriweather</em> turns, slow and safe, for the open sea. Old Tam is already asleep again, smiling. Dawn will find the lamp still burning.</p>
+      <p id="win-stats"></p>
+      <button id="again-button" type="button">Play again</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
